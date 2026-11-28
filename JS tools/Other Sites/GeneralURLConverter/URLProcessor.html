@@ -447,6 +447,25 @@
 					return IsNanosUser(InputURL)
 				}
 			},
+			//https://static.nanos.jp/upload/y/username/blog/1/1/123456789012345_th.jpg
+			{
+				PatternToTest: "http{s}?://static.nanos.jp/upload/*/*/*/*/*/*",
+				Type: "Normal",
+				CreateVarients(InputURL) {
+					let Obj_URL_ImgLink = new URL(InputURL)
+					let PathNameArr = Obj_URL_ImgLink.pathname.split("/")
+					let FileName = PathNameArr.at(-1).split(".")
+					FileName[0] = FileName[0].replace(/_th/, "")
+					FileName = FileName.join(".")
+					PathNameArr.pop()
+					PathNameArr.push(FileName)
+					Obj_URL_ImgLink.pathname = PathNameArr.join("/")
+					
+					let FullResURL = Obj_URL_ImgLink.href
+					
+					return [FullResURL, InputURL]
+				}
+			}
 		]
 	//This identifies URLs for giving them keynames for filtering and sorting. If a matching URL is found,
 	//the loop terminates with its keyname being set. Again, much like URLConverters, all properties are
@@ -543,6 +562,10 @@
 			{
 				IdentifiedPattern: new URLPattern({hostname: "nblog.cnobi.jp"}),
 				KeyName: "Shinobi_Media"
+			},
+			{
+				IdentifiedPattern: new URLPattern({hostname: "static.nanos.jp"}),
+				KeyName: "Nanos_Media"
 			}
 		]
 	//This automatically sets up the counter of how many URLs with a given keyname
