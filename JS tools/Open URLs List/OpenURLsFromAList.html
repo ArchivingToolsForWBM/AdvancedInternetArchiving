@@ -381,7 +381,11 @@
 							OutputString = LeadingZeroes + OutputString
 						}
 					let DecimalPart = OutputString.substring(OutputString.length - NumberOfDigitsAfterDec)
-			return WholeNumberPart + "." + DecimalPart + "%"
+					let DecimalPoint = ""
+					if (NumberOfDigitsAfterDec_BigInt > 0n) {
+						DecimalPoint = "."
+					}
+			return WholeNumberPart + DecimalPoint + DecimalPart + "%"
 		}
 	}
 	//Copy to clipboard and indicators
